@@ -1,0 +1,37 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    ports:
+      - 1883:1883
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+  
+  backend:
+    build: ./backend
+    env_file: backend/.env
+    depends_on:
+      - mosquitto
+      - influxdb
+
+  influxdb:
+    image: influxdb:1.8
+    ports:
+      - 8086:8086
+    volumes:
+      - ./influxdb/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
+      - type: bind
+        source: influxdb/persistent/influxdb
+        target: /var/lib/influxdb
+
+  grafana:
+    image: grafana/grafana:latest
+    env_file: grafana/grafana.env
+    ports:
+      - 3000:3000
+    volumes:
+      - type: bind
+        source: ./grafana/persistent
+        target: /var/lib/grafana
+      - ./grafana/provisioning/:/etc/grafana/provisioning
+    depends_on:
+      - influxdb

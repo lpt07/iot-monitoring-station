@@ -83,7 +83,7 @@ def parse_arguments() -> argparse.Namespace:
         "--db",
         required=False,
         type=str,
-        default="iot_monitoring_station",  # Default database
+        default="iot_monitoring_station_v2",  # Default database
         help="Name of the InfluxDB database"
     )
     parser.add_argument(

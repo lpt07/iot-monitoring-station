@@ -15,5 +15,11 @@ COPY backend.py /app/
 
 # Command to run the backend
 CMD python backend.py \
+    --mqtt-broker-host "${MQTT_BROKER_HOST}" \
+    --mqtt-broker-port "${MQTT_BROKER_PORT}" \
+    --influxdb-host "${INFLUXDB_HOST}" \
+    --influxdb-database "${INFLUXDB_DATABASE}" \
+    --influxdb-username "${INFLUXDB_USERNAME}" \
+    --influxdb-password "${INFLUXDB_PASSWORD}" \
     # TODO 1: Complete the missing CLI arguments each one on a different line (make sure to end the line with "/")
     # E.g. --mqtt-broker-host "${MQTT_BROKER_HOST}" /

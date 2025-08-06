@@ -2,20 +2,27 @@ services:
   mosquitto:
     image: eclipse-mosquitto:latest
     ports:
+    - "1883:1883"  
       # TODO 1: Forward ports (remember the default MQTT port)
     volumes:
+     - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
       # TODO 2: Mount ./mosquitto/mosquitto.conf for correct broker initialization
   
   backend:
-    build: # TODO 3: Fill the path to the backend Dockerfile
-    env_file: # TODO 4: Fill the path to the .env file
+    build: ./backend # TODO 3: Fill the path to the backend Dockerfile
+    env_file: ./backend/.env # TODO 4: Fill the path to the .env file
     depends_on:
+    - mosquitto    
+    - influxdb
       # TODO 5: What services does the backend depend on?
 
   influxdb:
     image: influxdb:1.8
     ports:
+    - "8086:8086"
       # TODO 6: Forward ports (remember the default InfluxDB port)
     volumes:
+    - ./influxdb/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh  
+    - ./influxdb/persistent/influxdb:/var/lib/influxdb  
       # TODO 7: Mount ./influxdb/init-db.sh for correct DB initialization
       # TODO 8: Mount the influxdb/persistent/influxdb volume for persistent data storage
